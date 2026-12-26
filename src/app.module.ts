@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
-import { AppController } from './app.controller.js';
 import { AppService } from './services/app.service.js';
 import { CategoriesController } from './controllers/categories.controller.js';
 import { CompaniesController } from './controllers/companies.controller.js';
@@ -54,7 +53,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ]),
   ],
   controllers: [
-    AppController,
     UsersController,
     CategoriesController,
     ProductsController,
@@ -62,4 +60,4 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
   ],
   providers: [AppService, CompaniesService, CategoriesService, ProductsService],
 })
-export class AppModule {}
+export class AppModule { }
