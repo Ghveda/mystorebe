@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { AppService } from './services/app.service.js';
 import { CategoriesController } from './controllers/categories.controller.js';
 import { CompaniesController } from './controllers/companies.controller.js';
 import { ProductsController } from './controllers/products.controller.js';
@@ -17,7 +17,9 @@ import { Category } from './models/category.entity.js';
 import { Product } from './models/product.entity.js';
 import { Rating } from './models/rating.entity.js';
 import { Subscription } from './models/subscription.entity.js';
-import { CompaniesService } from './companies/companies.service.js';
+import { CategoriesService } from './services/categories.service.js';
+import { ProductsService } from './services/products.service.js';
+import { CompaniesService } from './services/companies.service.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -58,6 +60,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ProductsController,
     CompaniesController,
   ],
-  providers: [AppService, CompaniesService],
+  providers: [AppService, CompaniesService, CategoriesService, ProductsService],
 })
 export class AppModule {}
