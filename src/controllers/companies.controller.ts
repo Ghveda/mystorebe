@@ -7,50 +7,53 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { CompaniesService } from '../services/companies.service.js';
-import { CompanyBodyPipe } from '../pipes/company-body.pipe.js';
-import { PositiveIdPipe } from '../pipes/positive-id.pipe.js';
-import type {
+import {
   CreateCompanyDto,
   UpdateCompanyDto,
-  CompanyResponseDto,
 } from '../models/dto/company.dto.js';
+import type {
+  CompanyResponseDto,
+  CompanyPageDto,
+} from '../models/dto/company.dto.js';
+import { IdParamDto } from '../models/dto/id-param.dto.js';
+import { NonEmptyUpdatePipe } from '../pipes/non-empty-update.pipe.js';
+import { CompanyListQueryDto } from '../models/dto/company-query.dto.js';
 
 @Controller('companies')
 export class CompaniesController {
   constructor(private readonly companies: CompaniesService) {}
 
   @Get()
-  findAll(): Promise<CompanyResponseDto[]> {
-    return this.companies.findAll();
+  findAll(
+    @Query() query: CompanyListQueryDto,
+  ): Promise<CompanyResponseDto[] | CompanyPageDto> {
+    return this.companies.findAll(query);
   }
 
   @Get(':id')
-  findOne(
-    @Param('id', PositiveIdPipe) id: number,
-  ): Promise<CompanyResponseDto> {
-    return this.companies.findOne(id);
+  findOne(@Param() params: IdParamDto): Promise<CompanyResponseDto> {
+    return this.companies.findOne(params.id);
   }
 
   @Post()
-  create(
-    @Body(new CompanyBodyPipe()) data: CreateCompanyDto,
-  ): Promise<CompanyResponseDto> {
+  create(@Body() data: CreateCompanyDto): Promise<CompanyResponseDto> {
     return this.companies.create(data);
   }
 
   @Patch(':id')
   update(
-    @Param('id', PositiveIdPipe) id: number,
-    @Body(new CompanyBodyPipe(true)) data: UpdateCompanyDto,
+    @Param() params: IdParamDto,
+    @Body(NonEmptyUpdatePipe) data: UpdateCompanyDto,
   ): Promise<CompanyResponseDto> {
-    return this.companies.update(id, data);
+    return this.companies.update(params.id, data);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', PositiveIdPipe) id: number): Promise<void> {
-    return this.companies.remove(id);
+  remove(@Param() params: IdParamDto): Promise<void> {
+    return this.companies.remove(params.id);
   }
 }

@@ -9,13 +9,13 @@ import {
   Post,
 } from '@nestjs/common';
 import { ProductsService } from '../services/products.service.js';
-import { ProductBodyPipe } from '../pipes/product-body.pipe.js';
-import { PositiveIdPipe } from '../pipes/positive-id.pipe.js';
-import type {
+import {
   CreateProductDto,
   UpdateProductDto,
-  ProductResponseDto,
 } from '../models/dto/product.dto.js';
+import type { ProductResponseDto } from '../models/dto/product.dto.js';
+import { IdParamDto } from '../models/dto/id-param.dto.js';
+import { NonEmptyUpdatePipe } from '../pipes/non-empty-update.pipe.js';
 
 @Controller('products')
 export class ProductsController {
@@ -27,30 +27,26 @@ export class ProductsController {
   }
 
   @Get(':id')
-  findOne(
-    @Param('id', PositiveIdPipe) id: number,
-  ): Promise<ProductResponseDto> {
-    return this.products.findOne(id);
+  findOne(@Param() params: IdParamDto): Promise<ProductResponseDto> {
+    return this.products.findOne(params.id);
   }
 
   @Post()
-  create(
-    @Body(new ProductBodyPipe()) data: CreateProductDto,
-  ): Promise<ProductResponseDto> {
+  create(@Body() data: CreateProductDto): Promise<ProductResponseDto> {
     return this.products.create(data);
   }
 
   @Patch(':id')
   update(
-    @Param('id', PositiveIdPipe) id: number,
-    @Body(new ProductBodyPipe(true)) data: UpdateProductDto,
+    @Param() params: IdParamDto,
+    @Body(NonEmptyUpdatePipe) data: UpdateProductDto,
   ): Promise<ProductResponseDto> {
-    return this.products.update(id, data);
+    return this.products.update(params.id, data);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', PositiveIdPipe) id: number): Promise<void> {
-    return this.products.remove(id);
+  remove(@Param() params: IdParamDto): Promise<void> {
+    return this.products.remove(params.id);
   }
 }

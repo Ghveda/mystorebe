@@ -9,13 +9,13 @@ import {
   Post,
 } from '@nestjs/common';
 import { CategoriesService } from '../services/categories.service.js';
-import { CategoryBodyPipe } from '../pipes/category-body.pipe.js';
-import type {
-  CategoryResponseDto,
+import {
   CreateCategoryDto,
   UpdateCategoryDto,
 } from '../models/dto/category.dto.js';
-import { PositiveIdPipe } from '../pipes/positive-id.pipe.js';
+import type { CategoryResponseDto } from '../models/dto/category.dto.js';
+import { IdParamDto } from '../models/dto/id-param.dto.js';
+import { NonEmptyUpdatePipe } from '../pipes/non-empty-update.pipe.js';
 
 @Controller('categories')
 export class CategoriesController {
@@ -27,30 +27,26 @@ export class CategoriesController {
   }
 
   @Get(':id')
-  findOne(
-    @Param('id', PositiveIdPipe) id: number,
-  ): Promise<CategoryResponseDto> {
-    return this.categories.findOne(id);
+  findOne(@Param() params: IdParamDto): Promise<CategoryResponseDto> {
+    return this.categories.findOne(params.id);
   }
 
   @Post()
-  create(
-    @Body(new CategoryBodyPipe()) data: CreateCategoryDto,
-  ): Promise<CategoryResponseDto> {
+  create(@Body() data: CreateCategoryDto): Promise<CategoryResponseDto> {
     return this.categories.create(data);
   }
 
   @Patch(':id')
   update(
-    @Param('id', PositiveIdPipe) id: number,
-    @Body(new CategoryBodyPipe(true)) data: UpdateCategoryDto,
+    @Param() params: IdParamDto,
+    @Body(NonEmptyUpdatePipe) data: UpdateCategoryDto,
   ): Promise<CategoryResponseDto> {
-    return this.categories.update(id, data);
+    return this.categories.update(params.id, data);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', PositiveIdPipe) id: number): Promise<void> {
-    return this.categories.remove(id);
+  remove(@Param() params: IdParamDto): Promise<void> {
+    return this.categories.remove(params.id);
   }
 }

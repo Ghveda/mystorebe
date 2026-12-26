@@ -1,12 +1,14 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { ILike, Repository, type FindManyOptions } from 'typeorm';
 import { Company } from '../models/company.entity.js';
 import type {
   CreateCompanyDto,
   UpdateCompanyDto,
   CompanyResponseDto,
+  CompanyPageDto,
 } from '../models/dto/company.dto.js';
+import type { CompanyListQueryDto } from '../models/dto/company-query.dto.js';
 import { handleWriteError } from './database-errors.js';
 
 @Injectable()
@@ -16,9 +18,39 @@ export class CompaniesService {
     private readonly companies: Repository<Company>,
   ) {}
 
-  async findAll(): Promise<CompanyResponseDto[]> {
-    const entities = await this.companies.find({ order: { id: 'ASC' } });
-    return entities.map((entity) => this.toResponse(entity));
+  async findAll(
+    query: CompanyListQueryDto = {},
+  ): Promise<CompanyResponseDto[] | CompanyPageDto> {
+    const sortBy = query.sortBy ?? 'id';
+    const order = query.order ?? 'ASC';
+    const options: FindManyOptions<Company> = {
+      order: {
+        [sortBy]: order,
+        ...(sortBy === 'id' ? {} : { id: 'ASC' as const }),
+      },
+    };
+    if (query.search) {
+      const keyword = query.search.replace(/[\\%_]/g, '\\$&');
+      options.where = { name: ILike('%' + keyword + '%') };
+    }
+    if (query.page === undefined && query.limit === undefined) {
+      const entities = await this.companies.find(options);
+      return entities.map((entity) => this.toResponse(entity));
+    }
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+    const [entities, total] = await this.companies.findAndCount({
+      ...options,
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+    return {
+      items: entities.map((entity) => this.toResponse(entity)),
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    };
   }
 
   async findOne(id: number): Promise<CompanyResponseDto> {
