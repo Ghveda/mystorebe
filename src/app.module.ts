@@ -1,3 +1,4 @@
+
 import { UsersService } from './services/users.service.js';
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
@@ -22,6 +23,8 @@ import { ProductsService } from './services/products.service.js';
 import { CompaniesService } from './services/companies.service.js';
 import { AuthService } from './services/auth.service.js';
 import { JwtModule } from '@nestjs/jwt';
+import { PassportModule } from '@nestjs/passport';
+import { JwtStrategy } from './services/jwt-strategy.service.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -32,6 +35,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'my-store-benest',
     }),
+
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST,
@@ -42,6 +46,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       autoLoadEntities: true,
       synchronize: false,
     }),
+
     TypeOrmModule.forFeature([
       Company,
       Address,
@@ -54,21 +59,32 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       Rating,
       Subscription,
     ]),
-    JwtModule.register({ secret: process.env.JWT_SECRET ?? 'hard!to-guess_secret' })
+
+    PassportModule.register({
+      defaultStrategy: 'jwt',
+    }),
+
+    JwtModule.register({
+      secret: process.env.JWT_SECRET,
+      signOptions: { expiresIn: '15m' },
+    }),
   ],
+
   controllers: [
     UsersController,
     CategoriesController,
     ProductsController,
     CompaniesController,
   ],
+
   providers: [
     AppService,
     CompaniesService,
     CategoriesService,
     ProductsService,
     UsersService,
-    AuthService
+    AuthService,
+    JwtStrategy,
   ],
 })
 export class AppModule { }

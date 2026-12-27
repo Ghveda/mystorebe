@@ -16,7 +16,7 @@ export class CompaniesService {
   constructor(
     @InjectRepository(Company)
     private readonly companies: Repository<Company>,
-  ) {}
+  ) { }
 
   async findAll(
     query: CompanyListQueryDto = {},

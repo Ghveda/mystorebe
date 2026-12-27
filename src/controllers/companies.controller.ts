@@ -38,7 +38,7 @@ import { CompanyListQueryDto } from '../models/dto/company-query.dto.js';
 @ApiExtraModels(CompanyResponseDto, CompanyPageDto)
 @Controller('companies')
 export class CompaniesController {
-  constructor(private readonly companies: CompaniesService) {}
+  constructor(private readonly companies: CompaniesService) { }
 
   @Get()
   @ApiBadRequestResponse({ description: 'Invalid query parameters' })
