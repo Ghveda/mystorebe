@@ -27,13 +27,20 @@ export class UsersController {
 
 
   @Post('register')
+  @ApiOperation({ summary: 'Register user' })
+  @ApiOkResponse({ type: UserAuthResponseDto })
+  @ApiBadRequestResponse({ description: 'Invalid Credentials' })
+  @ApiNotFoundResponse({ description: 'Invalid Credentials' })
   register(@Body() data: UserAuthDto): Promise<UserAuthResponseDto> {
     return this.authService.register(data);
   }
 
   @Post('login')
+  @ApiOperation({ summary: 'Login user' })
+  @ApiOkResponse({ type: UserAuthResponseDto })
+  @ApiBadRequestResponse({ description: 'Invalid Credentials' })
+  @ApiNotFoundResponse({ description: 'Invalid Credentials' })
   login(@Body() data: UserAuthDto): Promise<UserAuthResponseDto> {
     return this.authService.login(data);
-
   }
 }
