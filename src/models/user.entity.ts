@@ -20,7 +20,7 @@ export class User {
   @Column({ type: 'varchar', nullable: true })
   username!: string | null;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ type: 'varchar', nullable: true, unique: true })
   email!: string | null;
 
   @Column({ type: 'varchar', nullable: true })

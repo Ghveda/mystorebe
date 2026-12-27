@@ -1,3 +1,4 @@
+import { UsersService } from './services/users.service.js';
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppService } from './services/app.service.js';
@@ -19,6 +20,8 @@ import { Subscription } from './models/subscription.entity.js';
 import { CategoriesService } from './services/categories.service.js';
 import { ProductsService } from './services/products.service.js';
 import { CompaniesService } from './services/companies.service.js';
+import { AuthService } from './services/auth.service.js';
+import { JwtModule } from '@nestjs/jwt';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -31,11 +34,11 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: '1234',
-      database: 'mystore',
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT),
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_DATABASE,
       autoLoadEntities: true,
       synchronize: false,
     }),
@@ -51,6 +54,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       Rating,
       Subscription,
     ]),
+    JwtModule.register({ secret: process.env.JWT_SECRET ?? 'hard!to-guess_secret' })
   ],
   controllers: [
     UsersController,
@@ -58,6 +62,13 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ProductsController,
     CompaniesController,
   ],
-  providers: [AppService, CompaniesService, CategoriesService, ProductsService],
+  providers: [
+    AppService,
+    CompaniesService,
+    CategoriesService,
+    ProductsService,
+    UsersService,
+    AuthService
+  ],
 })
 export class AppModule { }
