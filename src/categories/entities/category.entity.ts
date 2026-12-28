@@ -7,8 +7,8 @@ import {
   PrimaryGeneratedColumn,
   type Relation,
 } from 'typeorm';
-import { Company } from './company.entity.js';
-import { Product } from './product.entity.js';
+import { Company } from '../../companies/entities/company.entity.js';
+import { Product } from '../../products/entities/product.entity.js';
 
 @Entity('categories')
 export class Category {

@@ -5,7 +5,7 @@ import {
   PrimaryGeneratedColumn,
   type Relation,
 } from 'typeorm';
-import { Company } from './company.entity.js';
+import { Company } from '../companies/entities/company.entity.js';
 
 @Entity('company_categories')
 export class CompanyCategory {

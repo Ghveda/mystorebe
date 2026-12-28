@@ -1,10 +1,10 @@
 import { ConflictException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from '../models/user.entity.js';
-import { UserAuthDto } from '../models/dto/user.dto.js';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
+import { User } from '../entities/user.entity.js';
+import { UserAuthDto } from '../dto/user.dto.js';
 
 @Injectable()
 export class AuthService {

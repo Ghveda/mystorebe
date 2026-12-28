@@ -7,7 +7,7 @@ import {
   type Relation,
 } from 'typeorm';
 import { User } from './user.entity.js';
-import { Company } from './company.entity.js';
+import { Company } from '../companies/entities/company.entity.js';
 
 @Entity('ratings')
 export class Rating {

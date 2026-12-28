@@ -6,12 +6,12 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { QueryFailedError, Repository } from 'typeorm';
-import { Category } from '../models/category.entity.js';
+import { Category } from '../entities/category.entity.js';
 import type {
   CategoryResponseDto,
   CreateCategoryDto,
   UpdateCategoryDto,
-} from '../models/dto/category.dto.js';
+} from '../dto/category.dto.js';
 
 @Injectable()
 export class CategoriesService {

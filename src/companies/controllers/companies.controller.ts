@@ -25,14 +25,14 @@ import { CompaniesService } from '../services/companies.service.js';
 import {
   CreateCompanyDto,
   UpdateCompanyDto,
-} from '../models/dto/company.dto.js';
+} from '../dto/company.dto.js';
 import {
   CompanyResponseDto,
   CompanyPageDto,
-} from '../models/dto/company.dto.js';
-import { IdParamDto } from '../models/dto/id-param.dto.js';
-import { NonEmptyUpdatePipe } from '../pipes/non-empty-update.pipe.js';
-import { CompanyListQueryDto } from '../models/dto/company-query.dto.js';
+} from '../dto/company.dto.js';
+import { IdParamDto } from '../../models/dto/id-param.dto.js';
+import { NonEmptyUpdatePipe } from '../../pipes/non-empty-update.pipe.js';
+import { CompanyListQueryDto } from '../dto/company-query.dto.js';
 
 @ApiTags('companies')
 @ApiExtraModels(CompanyResponseDto, CompanyPageDto)

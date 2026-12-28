@@ -7,8 +7,8 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { UsersService } from '../services/users.service.js';
-import { IdParamDto } from '../models/dto/id-param.dto.js';
-import { UserAuthDto, UserAuthResponseDto, UserResponseDto } from '../models/dto/user.dto.js';
+import { IdParamDto } from '../../models/dto/id-param.dto.js';
+import { UserAuthDto, UserAuthResponseDto, UserResponseDto } from '../dto/user.dto.js';
 import { AuthService } from '../services/auth.service.js';
 
 @ApiTags('users')

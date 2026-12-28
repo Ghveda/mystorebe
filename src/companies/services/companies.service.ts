@@ -1,15 +1,15 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ILike, Repository, type FindManyOptions } from 'typeorm';
-import { Company } from '../models/company.entity.js';
+import { Company } from '../entities/company.entity.js';
 import type {
   CreateCompanyDto,
   UpdateCompanyDto,
   CompanyResponseDto,
   CompanyPageDto,
-} from '../models/dto/company.dto.js';
-import type { CompanyListQueryDto } from '../models/dto/company-query.dto.js';
-import { handleWriteError } from './database-errors.js';
+} from '../dto/company.dto.js';
+import type { CompanyListQueryDto } from '../dto/company-query.dto.js';
+import { handleWriteError } from '../../services/database-errors.js';
 
 @Injectable()
 export class CompaniesService {

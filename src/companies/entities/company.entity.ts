@@ -7,13 +7,13 @@ import {
   PrimaryGeneratedColumn,
   type Relation,
 } from 'typeorm';
-import { Address } from './address.entity.js';
-import { CompanyCategory } from './company-category.entity.js';
-import { User } from './user.entity.js';
-import { Social } from './social.entity.js';
-import { Category } from './category.entity.js';
-import { Product } from './product.entity.js';
-import { Rating } from './rating.entity.js';
+import { Address } from '../../models/address.entity.js';
+import { CompanyCategory } from '../../models/company-category.entity.js';
+import { User } from '../../models/user.entity.js';
+import { Social } from '../../models/social.entity.js';
+import { Category } from '../../categories/entities/category.entity.js';
+import { Product } from '../../products/entities/product.entity.js';
+import { Rating } from '../../models/rating.entity.js';
 
 @Entity('companies')
 export class Company {

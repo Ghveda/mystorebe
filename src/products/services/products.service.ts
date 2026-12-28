@@ -1,13 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Product } from '../models/product.entity.js';
+import { Product } from '../entities/product.entity.js';
 import type {
   CreateProductDto,
   UpdateProductDto,
   ProductResponseDto,
-} from '../models/dto/product.dto.js';
-import { handleWriteError } from './database-errors.js';
+} from '../dto/product.dto.js';
+import { handleWriteError } from '../../services/database-errors.js';
 
 @Injectable()
 export class ProductsService {

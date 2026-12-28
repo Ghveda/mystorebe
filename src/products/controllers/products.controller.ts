@@ -22,10 +22,10 @@ import { ProductsService } from '../services/products.service.js';
 import {
   CreateProductDto,
   UpdateProductDto,
-} from '../models/dto/product.dto.js';
-import { ProductResponseDto } from '../models/dto/product.dto.js';
-import { IdParamDto } from '../models/dto/id-param.dto.js';
-import { NonEmptyUpdatePipe } from '../pipes/non-empty-update.pipe.js';
+} from '../dto/product.dto.js';
+import { ProductResponseDto } from '../dto/product.dto.js';
+import { IdParamDto } from '../../models/dto/id-param.dto.js';
+import { NonEmptyUpdatePipe } from '../../pipes/non-empty-update.pipe.js';
 
 @ApiTags('products')
 @Controller('products')

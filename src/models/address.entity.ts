@@ -5,7 +5,7 @@ import {
   OneToMany,
   type Relation,
 } from 'typeorm';
-import { Company } from './company.entity.js';
+import { Company } from '../companies/entities/company.entity.js';
 
 @Entity('addresses')
 export class Address {

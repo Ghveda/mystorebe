@@ -22,10 +22,10 @@ import { CategoriesService } from '../services/categories.service.js';
 import {
   CreateCategoryDto,
   UpdateCategoryDto,
-} from '../models/dto/category.dto.js';
-import { CategoryResponseDto } from '../models/dto/category.dto.js';
-import { IdParamDto } from '../models/dto/id-param.dto.js';
-import { NonEmptyUpdatePipe } from '../pipes/non-empty-update.pipe.js';
+} from '../dto/category.dto.js';
+import { CategoryResponseDto } from '../dto/category.dto.js';
+import { IdParamDto } from '../../models/dto/id-param.dto.js';
+import { NonEmptyUpdatePipe } from '../../pipes/non-empty-update.pipe.js';
 
 @ApiTags('categories')
 @Controller('categories')
